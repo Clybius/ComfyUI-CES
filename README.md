@@ -52,7 +52,7 @@ Enhance conditioning using Singular Value Decomposition to merge features from m
 1. Clone this repository into your ComfyUI custom_nodes folder:
    ```bash
    cd ComfyUI/custom_nodes
-   git clone https://github.com/username/ComfyUI-CES.git
+   git clone https://github.com/Clybius/ComfyUI-CES.git
    ```
 
 2. Restart ComfyUI
