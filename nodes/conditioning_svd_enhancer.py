@@ -65,7 +65,7 @@ class ConditioningSVDEnhancer(io.ComfyNode):
                 ),
                 io.Float.Input(
                     "strength_s",
-                    default=1.0,
+                    default=0.0,
                     min=-10.0,
                     max=10.0,
                     step=0.01,
@@ -73,7 +73,7 @@ class ConditioningSVDEnhancer(io.ComfyNode):
                 ),
                 io.Float.Input(
                     "strength_v",
-                    default=0.0,
+                    default=1.0,
                     min=-10.0,
                     max=10.0,
                     step=0.01,
