@@ -1,0 +1,13 @@
+[project]
+name = "comfyui-ces"
+version = "0.1.0"
+description = "ComfyUI Conditioning Enhancement Suite - Advanced conditioning manipulation nodes"
+license = {text = "MIT"}
+
+[project.urls]
+Repository = "https://github.com/Clybius/ComfyUI-CES"
+
+[tool.comfy]
+PublisherId = "ces"
+DisplayName = "ComfyUI-CES"
+Icon = ""
