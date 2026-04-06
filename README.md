@@ -23,6 +23,7 @@ Apply mathematical formulas to combine and manipulate conditioning embeddings.
 - `"(a + b) / 2"` - Average two conditionings
 - `"a + 0.5 * (b - c)"` - Blend difference between b and c into a
 - `"3 * a - b - c"` - Emphasize a while subtracting b and c
+- Also supports PyTorch tensor operations (.norm, .clamp, .std, .mean, etc.)
 
 **Output:** Modified conditioning result
 
@@ -34,14 +35,14 @@ Enhance conditioning using Singular Value Decomposition to merge features from m
 - `conditioning_a` (required): Base conditioning to enhance
 - `conditioning_b` (required): Source of additional features
 - `conditioning_c` (required): Neutral/reference conditioning
-- `strength_s` (default 1.0): Strength for singular value (magnitude) perturbation
-- `strength_v` (default 0.0): Strength for semantic vector perturbation
+- `strength_s` (default 0.0): Strength for singular value (magnitude) perturbation
+- `strength_v` (default 1.0): Strength for semantic vector perturbation
 
 **How it works:**
 1. Computes deltas from the neutral conditioning (C)
 2. Performs SVD on both deltas to decompose into magnitude and structure
-3. Merges singular values (strength_s controls magnitude blending)
-4. Merges right singular vectors (strength_v controls structure blending)
+3. Merges singular values (strength_s controls magnitude blending) (Magnitude)
+4. Merges right singular vectors (strength_v controls structure blending) (Semantic)
 5. Reconstructs enhanced conditioning
 
 **Output:** Enhanced conditioning result
@@ -73,9 +74,9 @@ Use this to extrapolate from the first prompt away from the second.
 ### SVD Enhancement
 
 ```
-[Base Prompt] --------> [CES Conditioning SVD Enhancer] --> [KSampler]
-[Style Prompt] ------>+     strength_s: 0.8
-[Neutral Prompt] ---->+     strength_v: 0.3
+[Base Text Conditioning] -------------> [CES Conditioning SVD Enhancer] --> [KSampler]
+[Direction Conditioning] ------------->+
+[Opposite-Direction Conditioning] ---->+
 ```
 
 Use this to inject style characteristics from one prompt into another.
