@@ -5,6 +5,7 @@ import torch
 def evaluate_conditioning_consensus_blend(
     sequence_tensors: list[torch.Tensor],
     pooled_tensors: list[torch.Tensor | None],
+    blend_preset: str = "custom",
     blend_method: str = "consensus",
     consensus_type: str = "median",
     alignment_method: str = "similarity",
@@ -21,6 +22,27 @@ def evaluate_conditioning_consensus_blend(
     """
     if not sequence_tensors:
         raise ValueError("Sequence tensors list cannot be empty.")
+
+    presets = {
+        "baseline": {"method": "consensus", "type": "median", "align": "similarity", "alpha": 2.0, "thresh": 0.0, "beta": 0.0, "scale": 1.0, "norm": False},
+        "high_clarity": {"method": "consensus", "type": "median", "align": "similarity", "alpha": 3.0, "thresh": 0.3, "beta": 0.0, "scale": 1.0, "norm": False},
+        "smooth": {"method": "consensus", "type": "mean", "align": "similarity", "alpha": 1.5, "thresh": 0.0, "beta": 0.0, "scale": 1.0, "norm": False},
+        "varied_merge": {"method": "consensus", "type": "median", "align": "similarity", "alpha": 2.0, "thresh": 0.0, "beta": 0.0, "scale": 0.7, "norm": True},
+        "diverse_concept": {"method": "consensus", "type": "median", "align": "similarity", "alpha": 2.0, "thresh": 0.0, "beta": 1.0, "scale": 0.7, "norm": True},
+        "high_diversity_concept": {"method": "consensus", "type": "median", "align": "similarity", "alpha": 2.0, "thresh": 0.0, "beta": 2.0, "scale": 0.7, "norm": True}
+    }
+
+    if blend_preset != "custom" and blend_preset in presets:
+        p = presets[blend_preset]
+        blend_method = p["method"]
+        consensus_type = p["type"]
+        alignment_method = p["align"]
+        power_alpha = p["alpha"]
+        similarity_threshold = p["thresh"]
+        diversity_beta = p["beta"]
+        rescale_norm = p["norm"]
+        if global_scale == 1.0:
+            global_scale = p["scale"]
 
     B = sequence_tensors[0].shape[0]
     D = sequence_tensors[0].shape[2]

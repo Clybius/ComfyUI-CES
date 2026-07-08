@@ -36,6 +36,12 @@ class ConditioningConsensusBlend(io.ComfyNode):
             description="Align and blend multiple conditioning vectors using consensus-weighted calculations",
             inputs=[
                 io.Combo.Input(
+                    "blend_preset",
+                    options=["custom", "baseline", "high_clarity", "smooth", "varied_merge", "diverse_concept", "high_diversity_concept"],
+                    default="baseline",
+                    tooltip="Preset configuration for Consensus-Weighted Blending. Set to 'custom' to use the manual parameter overrides below."
+                ),
+                io.Combo.Input(
                     "blend_method",
                     options=["linear", "consensus"],
                     default="consensus",
@@ -69,6 +75,7 @@ class ConditioningConsensusBlend(io.ComfyNode):
     @classmethod
     def execute(
         cls,
+        blend_preset: str,
         blend_method: str,
         consensus_type: str,
         alignment_method: str,
@@ -122,6 +129,7 @@ class ConditioningConsensusBlend(io.ComfyNode):
             C_blended, P_blended = evaluate_conditioning_consensus_blend(
                 sequence_tensors=sequence_tensors,
                 pooled_tensors=pooled_tensors,
+                blend_preset=blend_preset,
                 blend_method=blend_method,
                 consensus_type=consensus_type,
                 alignment_method=alignment_method,
