@@ -8,7 +8,7 @@ from typing_extensions import override
 from comfy_api.latest import ComfyExtension, io
 
 # Import node classes from nodes submodule
-from .nodes import ConditioningFormula, ConditioningSVDEnhancer
+from .nodes import ConditioningFormula, ConditioningSVDEnhancer, ConditioningConsensusBlend
 
 
 class CESExtension(ComfyExtension):
@@ -24,6 +24,7 @@ class CESExtension(ComfyExtension):
         return [
             ConditioningFormula,
             ConditioningSVDEnhancer,
+            ConditioningConsensusBlend,
         ]
 
     @override
