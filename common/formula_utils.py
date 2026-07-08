@@ -43,7 +43,16 @@ def safe_eval_formula(
         >>> result = safe_eval_formula("2 * a - b", {"a": a, "b": b}, a.device, a.dtype)
     """
     try:
-        result = eval(formula, {"__builtins__": {}}, local_vars)
+        allowed_builtins = {
+            "min": torch.minimum,
+            "max": torch.maximum,
+            "abs": torch.abs,
+            "pow": torch.pow,
+            "sqrt": torch.sqrt,
+            "ceil": torch.ceil,
+            "floor": torch.floor,
+        }
+        result = eval(formula, {"__builtins__": allowed_builtins}, local_vars)
 
         # Convert to tensor if result is a scalar
         if not isinstance(result, torch.Tensor):

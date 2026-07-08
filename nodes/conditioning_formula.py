@@ -26,11 +26,16 @@ class ConditioningFormula(io.ComfyNode):
     conditioning inputs. Use variable names 'a', 'b', and 'c' to reference the
     three input conditionings in your formula.
 
+    Supported operations and functions:
+    - Arithmetic: +, -, *, /, //, %, **
+    - Functions: min, max, abs, pow, sqrt, ceil, floor
+
     Common formulas:
     - "2 * a - b" - Extrapolate from conditioning_a away from conditioning_b
     - "(a + b) / 2" - Average two conditionings
     - "a + 0.5 * (b - c)" - Blend difference between b and c into a
     - "3 * a - b - c" - Emphasize a while subtracting b and c
+    - "sqrt(abs(a - b))" - Square root of the absolute difference
 
     The formula is applied to:
     1. Main conditioning tensor
@@ -57,7 +62,7 @@ class ConditioningFormula(io.ComfyNode):
                     "formula",
                     default="2 * a - b",
                     multiline=False,
-                    tooltip="Formula using variables a, b, c. Examples: '2*a-b', '(a+b)/2', 'a+0.5*(b-c)'",
+                    tooltip="Formula using variables a, b, c. Supports standard operators and functions like abs, min, max, sqrt, pow, ceil, floor. Examples: '2*a-b', 'sqrt(abs(a-b))'",
                 ),
                 io.Conditioning.Input(
                     "conditioning_b",

@@ -17,6 +17,9 @@ from .formula_utils import (
     safe_eval_formula,
     execute_formula_on_pooled,
 )
+from .consensus_utils import (
+    evaluate_conditioning_consensus_blend,
+)
 
 __all__ = [
     "pad_tensor",
@@ -25,4 +28,5 @@ __all__ = [
     "copy_metadata_with_updates",
     "safe_eval_formula",
     "execute_formula_on_pooled",
+    "evaluate_conditioning_consensus_blend",
 ]
